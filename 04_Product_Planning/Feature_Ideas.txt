@@ -1,0 +1,18 @@
+FEATURE IDEAS (draft, to be finalised)
+
+Core
+- Brand and size wise stock (750 ml, 375 ml, 180 ml and so on)
+- MRP and purchase price per item
+- Opening stock, receipts, sales, closing stock every day
+- Stock value and cash collected per day
+- Low stock alerts
+
+Excise and compliance
+- Daily register in the format excise inspectors expect
+- Monthly summary reports
+- Export to PDF and Excel
+
+Business
+- Multiple staff logins with roles
+- Works offline, syncs when online
+- Backup to cloud

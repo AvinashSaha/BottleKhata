@@ -1,0 +1,13 @@
+APP ICON PACK
+
+Play_Store/play_store_icon_512.png
+  Upload this as the app icon in Google Play Console (512 x 512 PNG).
+
+Android/
+  Copy the mipmap folders into the app's res folder:
+  app/src/main/res/
+  mipmap-mdpi to mipmap-xxxhdpi   launcher, round and adaptive layers
+  mipmap-anydpi-v26               adaptive icon XML (Android 8 and above)
+
+BottleKhata_Icons_All.zip
+  The full pack in one file, handy to send to a developer.

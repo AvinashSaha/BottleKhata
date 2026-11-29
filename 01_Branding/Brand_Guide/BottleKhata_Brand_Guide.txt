@@ -1,0 +1,25 @@
+BOTTLEKHATA BRAND GUIDE
+
+Name:     BottleKhata
+Tagline:  Every bottle counted. Every rupee tracked.
+Logo:     Rounded green bottle with a cream label carrying a bold rupee symbol,
+          on a warm gold rounded square.
+
+COLOURS
+Deep green   #0F4D3A   Main brand colour, bottle, headings, buttons
+Dark green   #0A3528   Bottle cap, dark text
+Warm gold    #F2C14E   Icon background, highlights, "Khata" on dark backgrounds
+Text gold    #A8730F   "Khata" in the wordmark on light backgrounds
+Cream        #FFF9EC   Page background, bottle label
+Soft green   #3E8A6E   Shine and small details
+
+FONT
+Nunito (free on Google Fonts). Use Black (900) for the logo,
+Bold (700) for headings and Regular/Medium for body text.
+
+USAGE RULES
+- Keep clear space around the logo of at least half the icon width.
+- On dark green backgrounds use white "Bottle" and gold "Khata".
+- Do not stretch, rotate or change the logo colours.
+
+Logo files are in 01_Branding/Logo.

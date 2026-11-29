@@ -1,0 +1,43 @@
+BottleKhata nightly automatic backup to Google Drive
+====================================================
+What it does: every night at about 11 pm India time, a small script in the shop's backup Gmail
+(the shop's backup Gmail account) reads every table and saves one file into the Drive folder
+"BottleKhata Backups". It keeps the newest 30 nights, plus the file from the 1st of every month.
+If a night fails, it emails the shop's backup Gmail account. It uses a READ-ONLY login, so even if that
+password leaked, nobody could change or delete shop data with it.
+You can keep using the Backup button in the app as well. Both make the same kind of file.
+
+Do these once. Never send me the passwords.
+
+PART A. Supabase (about 5 minutes)
+  1. Supabase > Authentication > Users > Add user > Create new user.
+     Email: any address you control, for example your-backup-login@example.com
+     Password: a long random one (let the password manager make it). Tick "Auto Confirm User".
+     Save the email and password somewhere safe. You need them in Part B.
+  2. Supabase > SQL Editor > New query. Open 06_backup_user.sql (database folder), change the email on
+     the LAST line to the email from step 1, paste the whole file, Run.
+     If it asks about RLS, choose "Run and enable RLS". "Success. No rows returned" is correct.
+  3. To check: Table Editor > staff should show a new row "Nightly backup" with role backup.
+     (If that row is missing, the email on the last line did not match the user.)
+
+PART B. Google (about 5 minutes), signed in as the shop's backup Gmail account
+  1. Go to script.google.com > New project. Name it "BottleKhata backup".
+  2. Delete everything in the editor, paste the whole of Code.gs, press Save.
+  3. Left menu > Project Settings (gear) > Script properties > Add script property. Add two:
+       BACKUP_EMAIL     = the email from Part A step 1
+       BACKUP_PASSWORD  = the password from Part A step 1
+     Save script properties. (They stay private inside this Google account.)
+  4. Back in the editor, choose the function "setup" in the drop-down at the top and press Run.
+     Google asks you to allow access (Drive, send email, external requests). Choose your account,
+     Advanced > Go to BottleKhata backup (unsafe) > Allow. It says "unsafe" only because you wrote it
+     and Google has not reviewed it.
+  5. When it finishes, open Drive. The folder "BottleKhata Backups" holds the first file
+     BottleKhata_auto_<date>.json. The nightly timer is now set.
+
+Checking later
+  - script.google.com > BottleKhata backup > Executions shows each night's run.
+  - Drive > BottleKhata Backups should gain one file a day.
+  - If the shop password changes or you delete the backup login, update the script properties.
+
+Restoring: same as a file from the Backup button (see the app README, restore_backup.py).
+Files deleted by the 30 day clean up go to the Drive bin for another 30 days.

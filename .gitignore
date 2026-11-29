@@ -1,0 +1,9 @@
+.DS_Store
+.env
+*.db
+node_modules/
+__pycache__/
+# Real shop documents stay off GitHub
+BILL & TP SAMPLE/
+LICENSE AND SALESMAN */
+05_Development/purchase_import/*.xlsx

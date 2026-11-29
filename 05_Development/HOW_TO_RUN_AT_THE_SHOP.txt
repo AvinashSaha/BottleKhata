@@ -1,0 +1,73 @@
+BottleKhata: how to run it at the shop in India
+===============================================
+The app is a web page. The data lives in your Supabase database (Mumbai), so every device that signs in
+sees the same stock, bills, wallet and reports. You put the app files on a free web address once, then open
+that address on the shop computer and on phones.
+
+PART 1. Lock it down first (10 minutes, do this before you put the app online)
+  1. Supabase > SQL Editor: paste and run 08_staff_only.sql (database folder). It limits everything to
+     people listed in the staff table. "Success. No rows returned" is correct.
+  2. Supabase > Authentication > Sign In / Providers: switch OFF "Allow new users to sign up". Save.
+     (Without this, a stranger who finds the web address could create a login.)
+  3. Use a long, unique password for your owner login. Turn on 2-step verification on your Google account,
+     your Supabase account and the hosting account in Part 2. Never share these with anyone.
+
+PART 2. Put the app on a free web address (15 minutes, once)
+  Option A, Cloudflare Pages (recommended):
+    1. dash.cloudflare.com: make a free account. Workers & Pages > Create > Pages > Upload assets.
+    2. Name the project, for example bottlekhata-shop. Drag in the CONTENTS of the app folder
+       (05_Development/app: index.html, all the .js files, style.css, manifest.json, sw.js, the folders
+       vendor, fonts and icons). Click Deploy.
+    3. You get an address like https://bottlekhata-shop.pages.dev . Open it and sign in.
+  Option B, Netlify: app.netlify.com/drop, drag the same folder in. You get an address ending in netlify.app.
+  When I change the app, you upload the folder again the same way. The address stays the same.
+  Do not put restore_backup.py or README files online if you prefer; the app does not need them.
+
+PART 3. The shop computer (Windows 10 or 11, Chrome or Edge)
+  1. Open the web address. Sign in with your login.
+  2. Install it as an app: the install icon at the right end of the address bar (or the three dots menu >
+     Install BottleKhata). It gets a desktop icon and its own window.
+  3. Backup button: choose a folder once. If that folder is a Google Drive for desktop folder signed in to
+     the shop's backup Gmail account, every backup also reaches Drive by itself.
+  4. Keep the computer on a UPS if power cuts are common. Chrome or Edge needs to be reasonably recent.
+
+PART 4. Android phone
+  1. Open the web address in Chrome. Sign in.
+  2. Three dots menu > Add to Home screen (or Install app). It opens full screen from the icon.
+  3. On a phone the Backup button downloads the file instead of saving to a folder. Do backups from the computer.
+  Later, if you want real .apk and .exe files, I can package the same app. Not needed to start.
+
+PART 5. Staff logins (one login per person, never share a login)
+  1. Supabase > Authentication > Users > Add user > Create new user. Their email, a strong password, tick Auto Confirm User.
+  2. SQL Editor, change the two names and run:
+       insert into staff (auth_id, name, role)
+       select id, 'THEIR NAME', 'staff' from auth.users where email = 'THEIR EMAIL';
+  3. Staff can enter bills, counts and bank entries, and edit products. Only you (owner) can delete, set the
+     opening stock and use Backup. Every change is recorded in the audit log with who made it.
+  4. Someone leaves: update staff set active = false where name = 'THEIR NAME';
+
+PART 6. The daily routine
+  - When stock arrives: New purchase (invoice PDF + transport pass PDF), check, Confirm.
+  - Evening: Day closing Step 1 (full cases by brand), then Step 2 (loose bottles). Sales appear in Record sale.
+  - Money: Banks and wallet. Enter each bank deposit and each transfer to the BEVCO wallet. Watch for the red "Short" flag.
+  - End of day: Backup button. Keep several recent backup files, not only the latest.
+  - Month end: Reports > Excise return, compare with your register.
+
+PART 7. If the internet goes down
+  The app needs internet to save. A red banner appears at the top while it is offline and nothing is lost silently.
+  Count on paper (Opening stock > Print count sheet), and type it in when the connection is back.
+
+PART 8. Things to know about the free Supabase plan (please check the current terms on supabase.com)
+  - As far as I know, a free project is paused after about a week with no use. The shop uses it daily so it should not
+    pause, but if you ever see an error that the project is paused, open Supabase and press Restore. Data is kept.
+  - As far as I know, the free plan has no automatic backups. Your protection is the daily Backup button.
+    The paid plan (Pro) adds daily backups and no pausing. Consider it once the shop runs on the app.
+
+PART 9. Go-live checklist
+  [ ] Parts 1 and 2 done, and the app opens on the shop computer
+  [ ] Latest 07_catalogue.sql run (116 sizes in Products)
+  [ ] Staff logins made
+  [ ] Opening stock entered for the go-live date (Opening stock screen)
+  [ ] Wallet opening balance and date set (Banks and wallet)
+  [ ] Dry run: one real bill, one day's closing, compare Reports with your books
+  [ ] First backup taken

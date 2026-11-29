@@ -1,0 +1,56 @@
+APP DESIGN
+
+The app works on both phones and tablets. Each screen has two layouts.
+
+Screens/Phone   (portrait, 390 x 844 design size)
+Screens/Tablet  (landscape, 1280 x 800 design size, suits a shop counter)
+
+1. Dashboard       today's sales, opening/received/sold/closing stock, stock value, low stock
+2. Receive stock   TP number, invoice, add items by category, brand, size and cases;
+                   a new size can be added on the spot
+3. Record sales    search or scan, quick +/- per item, running bill, Cash/UPI/Card
+4. Day closing     4a pick category, 4b pick brand, 4c enter today's full cases,
+                   4d count loose bottles in one list (tablet: 4a = step 1 side by side, 4b = step 2 list)
+5. Reports         7 day sales chart, PDF and Excel downloads incl. excise register
+6. Product setup   category, brand, IML strength, sizes with bottles per case and MRP
+
+PHONE vs TABLET RULES (for the developer)
+- Screens 600 dp wide or more use the tablet layout.
+- Phone: bottom menu bar. Tablet: side menu on the left.
+- Phone sales: one list. Tablet sales: product grid with the bill panel on the right.
+- Phone closing: card per item. Tablet closing: full table with opening, received,
+  sold, system, counted and difference columns.
+- Buttons and inputs are at least 44 to 48 px high so they are easy to tap.
+- Tablets should support landscape and portrait; portrait can use the phone
+  layout with wider margins.
+
+Brand names in the screens are sample data only.
+
+DAY CLOSING METHOD (cases + loose bottles)
+Stock is always kept as full cases + loose bottles, never as a single bottle total.
+Step 1  Staff count the full (sealed) cases of each item.
+        Cases opened = opening cases + cases received - full cases now
+        Each opened case moves into loose bottles.
+Step 2  Staff count only the loose bottles.
+        Loose available = opening loose + (cases opened x bottles per case)
+        Bottles sold    = loose available - loose now
+Step 3  Confirm. Closing stock = full cases now + loose now, and this becomes
+        the next day's opening stock.
+Example: 750 ml whisky, 12 per case. Opening 8 cs + 5, received 5 cs.
+        Count 10 full cases, so 3 opened (36 bottles), loose available 41.
+        Count 8 loose, so 33 sold. Closing 10 cs + 8.
+
+Categories and sizes: see 04_Product_Planning/Categories_and_Sizes.txt
+
+DAY CLOSING ENTRY FLOW (updated 21 Oct 2026, owner's request)
+Step 1 is done one brand at a time instead of one long list:
+  Category (e.g. IML)  ->  brand list with done / to do status  ->  brand screen.
+  The brand screen shows, for each size, yesterday's cases + loose and cases received
+  today. Staff enter only today's full cases (with - / + buttons), then save and go
+  back or move to the next brand. In the background, cases opened are added to that
+  size's loose stock.
+Progress is shown per category and overall (e.g. 8 of 48 brands counted).
+Step 2 (count loose) unlocks when every brand has its cases counted. It stays a
+simple list of all items (screens 4d / tablet 4b): full cases are already filled in
+from step 1 and cannot be changed there; staff only type the leftover loose bottles
+at day end. The app then works out bottles sold and saves closing as cases + loose.

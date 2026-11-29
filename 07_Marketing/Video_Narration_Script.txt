@@ -1,0 +1,76 @@
+BOTTLEKHATA APP PREVIEW VIDEO: NARRATION SCRIPT
+Video: BottleKhata_App_Preview.mp4 (about 1 minute 55 seconds, 12 scenes)
+
+Use this if you want to record a voiceover (in English, Bengali or Hindi) on top of
+the video, or read it out while showing the video in a meeting. Times are approximate.
+
+------------------------------------------------------------
+SCENE 1  (0:00 to 0:06)  Title
+"This is BottleKhata. Every bottle counted, every rupee tracked. A daily stock,
+value and sales app made for licensed liquor shops."
+
+SCENE 2  (0:05 to 0:15)  Why BottleKhata
+"Running a liquor shop means counting every single day. The stock register is kept
+by hand, cases and loose bottles have to be worked out every evening, and the excise
+office needs clean records. Owners also want to see sales and stock even when they
+are away from the shop."
+
+SCENE 3  (0:15 to 0:23)  Phone and tablet
+"BottleKhata works on both a tablet at the counter and a phone in the owner's pocket.
+The data is the same; the layout is made for each screen."
+
+SCENE 4  (0:23 to 0:33)  Dashboard
+"The dashboard shows today's sales, opening, received, sold and closing stock, the
+stock value at MRP, cash collected, and which items are running low."
+
+SCENE 5  (0:32 to 0:43)  Product setup
+"All nine categories are built in: IML, Whisky, Rum, Vodka, Gin, OSBI Whisky,
+OS Whisky, Wine and Beer. Pick a category and its sizes and bottles per case fill in
+automatically. IML is set up by strength, 60 UP, 80 UP and 50 UP. Extra sizes like
+500 ml whisky or 330 ml beer can be added any time."
+
+SCENE 6  (0:42 to 0:52)  Receive stock
+"When a delivery arrives, staff enter the TP number and invoice, then add each item
+by category, brand, size and number of cases. The app works out the bottles."
+
+SCENE 7  (0:51 to 1:00)  Record sales
+"Sales can be billed quickly: search or scan, tap the products, and choose cash,
+UPI or card."
+
+SCENE 8  (1:00 to 1:12)  Day closing
+"Day closing is done one brand at a time. In step 1, pick a category, then a brand.
+The app shows yesterday's cases and loose bottles, and staff enter only today's full
+cases. Any cases opened move into loose stock automatically. In step 2, staff count
+only the loose bottles, and the app works out how many were sold."
+
+SCENE 9  (1:10 to 1:23)  Worked example
+"For example, a 750 ml whisky with 12 bottles per case opens with 8 cases and 5 loose,
+and 5 cases arrive. At closing there are 10 full cases, so 3 cases were opened, which
+is 36 bottles. That makes 41 loose bottles available. 8 are left, so 33 were sold.
+Tomorrow starts with 10 cases and 8 loose."
+
+SCENE 10 (1:22 to 1:32)  Reports
+"Reports are ready for the excise office: the daily stock register, the monthly excise
+register, sales by brand, stock value and breakage, all as PDF or Excel."
+
+SCENE 11 (1:32 to 1:39)  Phone screens
+"And every screen also works on a phone."
+
+SCENE 12 (1:39 to 1:53)  Feedback
+"We would love your feedback. Is the closing method clear and practical? Is any
+category or size missing? Which reports does your excise office ask for? And what
+would make you use this every day? Thank you."
+------------------------------------------------------------
+
+SUGGESTED MESSAGE TO SEND WITH THE VIDEO (WhatsApp / email)
+
+Hello, I am building BottleKhata, an app for liquor shops to manage daily stock
+(cases and loose bottles), sales and excise registers on a phone or tablet. This short
+video shows the design. Could you watch it and tell me:
+1. Is the day closing method (count cases first, then loose bottles) clear and practical?
+2. Is any category, size or product type missing?
+3. Which reports or register formats does your excise office ask for?
+4. What would make you use this every day, or stop you from using it?
+Any other comments are welcome. Thank you!
+
+Note: this is a design preview; brand names and figures shown are sample data.
